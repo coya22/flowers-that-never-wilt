@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Flowers for Mi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background snowfall -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+
+    <!-- Christmas gift opening screen -->
+    <section id="gift-screen">
+
+        <p class="date">December 25, 2026</p>
+
+        <h1>A little something for you</h1>
+
+        <p class="gift-subtitle">
+            To Mi, with all my love
+        </p>
+
+        <button id="gift-box"
+                aria-label="Open your Christmas gift">
+
+            <div class="gift-base">
+                <div class="gift-ribbon"></div>
+            </div>
+
+            <div class="gift-lid">
+
+                <div class="gift-ribbon"></div>
+
+                <div class="gift-bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                    <div class="bow-knot"></div>
+                </div>
+
+            </div>
+
+        </button>
+
+        <p class="open-instruction">
+            Tap to open
+        </p>
+
+    </section>
+
+
+    <!-- Bouquet reveal screen -->
+    <main id="bouquet-screen" hidden>
+
+        <header>
+            <p class="date">December 25, 2026</p>
+
+            <h1>Flowers That Never Wilt</h1>
+
+            <p class="subtitle">
+                Merry Christmas, my love ♡
+            </p>
+        </header>
+
+        <canvas id="bouquet"></canvas>
+
+
+<!-- Personalized Christmas letter -->
+
+<section id="letter-section">
+
+    <p class="letter-eyebrow">
+        One more thing
+    </p>
+
+    <h2>A letter for you</h2>
+
+    <!-- Interactive envelope -->
+
+    <button id="envelope"
+            aria-label="Open your Christmas letter"
+            aria-expanded="false"
+            aria-controls="love-letter">
+
+        <span class="envelope-back"></span>
+
+        <span class="envelope-front"></span>
+
+        <span class="envelope-flap"></span>
+
+        <span class="wax-seal">
+            ♥
+        </span>
+
+    </button>
+
+    <p id="letter-instruction">
+        Tap to open
+    </p>
+
+
+    <!-- Letter content -->
+
+    
+<article id="love-letter" hidden>
+
+    <p class="letter-date">
+        December 25, 2026
+    </p>
+
+    <h3 tabindex="-1">Dear baby-uh,</h3>
+
+    <p>
+        Merry Christmas, baby! ♡
+    </p>
+
+    <p>
+        I wish I could be there with you this Christmas,
+        but I hope these flowers can bring a little
+        smile to your face.
+    </p>
+
+    <p>
+        It's hard to believe we've already been together
+        for four years. I'm so grateful for all the
+        memories we've made together, especially this
+        past year. From exploring Japan and dressing up
+        in kimonos together to building our LEGO cactus
+        sets over Discord, I've loved spending those
+        moments with you. Even when we're far apart,
+        you make the simplest things feel special.
+    </p>
+
+    <p>
+        One of the things I love most about you is how
+        kind, thoughtful, and generous you are. I love
+        waking up to your good morning texts and how you
+        always take the time to ask how I'm doing.
+        They may seem like little things, but they mean
+        so much to me. Thank you for always being so
+        understanding and patient with me. Being loved
+        by you makes me want to become a better and
+        kinder person, and I hope I can make you feel
+        as loved and cared for as you make me feel.
+    </p>
+
+    <p>
+        I'm looking forward to visiting more countries
+        with you, trying new foods, and making many more
+        memories together. But I'm also looking forward
+        to the ordinary days when we can simply enjoy
+        each other's company. I hope we get to live
+        a long and happy life together.
+    </p>
+
+    <p>
+        Until I can give you flowers in person again,
+        I hope you'll enjoy these ones.
+    </p>
+
+    <p>
+        Merry Christmas, my love. I love you so much.
+    </p>
+
+    <p class="letter-signature">
+        With all my love,<br>
+        Sanh ♡
+    </p>
+
+</article>
+
+
+    <button id="close-letter" hidden>
+        Close letter
+    </button>
+
+</section>
+
+
+    </main>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

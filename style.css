@@ -1,0 +1,804 @@
+
+:root {
+    --background: #100e17;
+    --text: #f4d9c3;
+    --muted: #bba7b3;
+    --red: #b83e55;
+    --green: #659a73;
+    --gold: #e4c18b;
+    --pink: #eaa3bb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+header {
+    padding: 40px 20px 0;
+}
+
+.date {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: normal;
+    margin: 20px 0 12px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+
+canvas {
+    display: block;
+    margin: 20px auto;
+    width: 600px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   CHRISTMAS ATMOSPHERE
+   ======================================== */
+
+body {
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #292027 0%,
+        #15131C 45%,
+        #0B0A11 100%
+    );
+
+    background-attachment: fixed;
+
+    isolation: isolate;
+}
+
+
+/* Snowfall layer */
+
+#snow {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* ========================================
+   CHRISTMAS GIFT SCREEN
+   ======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+#gift-screen {
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+#gift-screen h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: normal;
+    margin: 20px 0 12px;
+}
+
+.gift-subtitle {
+    color: #C7AFB8;
+    font-size: 16px;
+    margin: 0;
+}
+
+.open-instruction {
+    color: #E4C18B;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    animation: instruction-pulse 3s ease-in-out infinite;
+}
+
+
+/* ========================================
+   CHRISTMAS PRESENT
+   ======================================== */
+
+#gift-box {
+    position: relative;
+
+    width: 180px;
+    height: 190px;
+
+    margin: 45px 0 20px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: transform 0.4s ease;
+}
+
+#gift-box:hover {
+    transform: scale(1.05);
+}
+
+#gift-box:focus-visible {
+    outline: 2px solid #E4C18B;
+    outline-offset: 10px;
+    border-radius: 8px;
+}
+
+.gift-base {
+    position: absolute;
+
+    left: 15px;
+    top: 70px;
+
+    width: 150px;
+    height: 110px;
+
+    background: linear-gradient(
+        120deg,
+        #AC2D43,
+        #741126
+    );
+
+    border-radius: 4px;
+
+    box-shadow: 0 10px 40px
+        rgba(184, 43, 67, 0.15);
+}
+
+.gift-lid {
+    position: absolute;
+
+    left: 8px;
+    top: 50px;
+
+    width: 164px;
+    height: 30px;
+
+    background: linear-gradient(
+        120deg,
+        #C63D51,
+        #941E34
+    );
+
+    border-radius: 4px;
+
+    transition:
+        transform 0.9s ease,
+        opacity 0.9s ease;
+}
+
+.gift-ribbon {
+    width: 24px;
+    height: 100%;
+
+    margin: auto;
+
+    background: linear-gradient(
+        90deg,
+        #B78E50,
+        #F1D4A1,
+        #C7A065
+    );
+}
+
+
+/* ========================================
+   GOLDEN BOW
+   ======================================== */
+
+.gift-bow {
+    position: absolute;
+
+    left: 50%;
+    top: -34px;
+
+    width: 100px;
+    height: 40px;
+
+    transform: translateX(-50%);
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+
+    width: 42px;
+    height: 28px;
+
+    border: 5px solid #E4C18B;
+    box-sizing: border-box;
+}
+
+.bow-left {
+    left: 8px;
+
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(25deg);
+}
+
+.bow-right {
+    right: 8px;
+
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-25deg);
+}
+
+.bow-knot {
+    position: absolute;
+
+    left: 43px;
+    top: 23px;
+
+    width: 14px;
+    height: 12px;
+
+    border-radius: 4px;
+    background: #E4C18B;
+}
+
+
+/* ========================================
+   GIFT OPENING ANIMATION
+   ======================================== */
+
+#gift-box.opened .gift-lid {
+    transform:
+        translate(25px, -100px)
+        rotate(18deg);
+
+    opacity: 0;
+}
+
+#gift-screen.fade-out {
+    opacity: 0;
+    transform: scale(0.96);
+    pointer-events: none;
+}
+
+
+/* ========================================
+   BOUQUET REVEAL
+   ======================================== */
+
+#bouquet-screen {
+    opacity: 0;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+#bouquet-screen.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes instruction-pulse {
+    0%, 100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #gift-screen,
+    #gift-box,
+    .gift-lid,
+    #bouquet-screen {
+        transition: none;
+    }
+
+    .open-instruction {
+        animation: none;
+    }
+}
+
+/* ========================================
+   LOVE LETTER SECTION
+   ======================================== */
+
+#letter-section {
+    text-align: center;
+    padding: 10px 20px 80px;
+}
+
+.letter-eyebrow {
+    color: #E4C18B;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+#letter-section h2 {
+    color: #F4D9C3;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 16px 0 30px;
+}
+
+
+/* ========================================
+   ENVELOPE
+   ======================================== */
+
+#envelope {
+    position: relative;
+
+    display: block;
+
+    width: 240px;
+    height: 155px;
+
+    margin: 30px auto 20px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    perspective: 700px;
+
+    transition: transform 0.4s ease;
+}
+
+#envelope:hover {
+    transform: translateY(-5px);
+}
+
+#envelope:focus-visible {
+    outline: 2px solid #E4C18B;
+    outline-offset: 8px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #CDB08D;
+    border-radius: 5px;
+
+    box-shadow: 0 10px 30px
+        rgba(0, 0, 0, 0.3);
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: #E8D3B5;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    border-radius: 5px;
+
+    z-index: 1;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: #F3E1C6;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 62%
+    );
+
+    transform-origin: top;
+
+    transition: transform 0.8s ease;
+
+    z-index: 2;
+}
+
+
+/* ========================================
+   HEART WAX SEAL
+   ======================================== */
+
+.wax-seal {
+    position: absolute;
+
+    left: 50%;
+    top: 54%;
+
+    transform: translate(-50%, -50%);
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #BC4657,
+        #76182B
+    );
+
+    border: 2px solid #A32C41;
+    border-radius: 50%;
+
+    color: #E8A6A7;
+    font-size: 22px;
+
+    box-shadow: 0 3px 5px
+        rgba(0, 0, 0, 0.25);
+
+    transition: opacity 0.3s ease;
+
+    z-index: 3;
+}
+
+#letter-instruction {
+    color: #E4C18B;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    animation: instruction-pulse
+        3s ease-in-out infinite;
+}
+
+
+/* ========================================
+   ENVELOPE OPENING
+   ======================================== */
+
+#envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+#envelope.opened .wax-seal {
+    opacity: 0;
+}
+
+
+/* ========================================
+   LETTER PAPER
+   ======================================== */
+
+#love-letter {
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin: 30px auto;
+    padding: 35px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #FAEEDB,
+        #EFE0C7
+    );
+
+    color: #553A35;
+
+    border-radius: 3px;
+
+    text-align: left;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+
+    box-shadow: 0 8px 35px
+        rgba(0, 0, 0, 0.3);
+
+    animation: letter-appear 1s ease both;
+}
+
+.letter-date {
+    color: #97764D;
+
+    text-align: right;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#love-letter h3 {
+    color: #86162E;
+
+    font-size: 26px;
+    font-weight: normal;
+    font-style: italic;
+
+    margin: 25px 0;
+}
+
+#love-letter p {
+    margin-bottom: 20px;
+}
+
+.letter-signature {
+    font-style: italic;
+    margin-top: 30px;
+}
+
+
+/* ========================================
+   CLOSE LETTER BUTTON
+   ======================================== */
+
+#close-letter {
+    padding: 10px 24px;
+
+    background: transparent;
+    border: 1px solid #E4C18B55;
+    border-radius: 30px;
+
+    color: #E4C18B;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+#close-letter:hover {
+    background: #E4C18B15;
+}
+
+
+/* ========================================
+   LETTER REVEAL ANIMATION
+   ======================================== */
+
+@keyframes letter-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #envelope,
+    .envelope-flap,
+    .wax-seal {
+        transition: none;
+    }
+
+    #love-letter,
+    #letter-instruction {
+        animation: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#bouquet-screen {
+    width: 100%;
+}
+
+#bouquet {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+}
+
+#gift-screen {
+    padding: 30px 20px;
+}
+
+#love-letter {
+    overflow-wrap: break-word;
+    scroll-margin-top: 24px;
+}
+
+#close-letter {
+    min-height: 44px;
+}
+
+
+/* ========================================
+   MOBILE DEVICES
+   ======================================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    #gift-screen {
+        min-height: 100svh;
+        padding: 24px 20px;
+    }
+
+    #gift-screen h1,
+    #bouquet-screen h1 {
+        font-size: clamp(26px, 7vw, 36px);
+        line-height: 1.2;
+        letter-spacing: 1px;
+    }
+
+    #bouquet-screen header {
+        padding: 28px 16px 0;
+    }
+
+    .date {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .subtitle,
+    .gift-subtitle {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    #bouquet {
+        width: 100%;
+        max-width: 480px;
+    }
+
+    #letter-section {
+        padding: 0 20px 50px;
+    }
+
+    #letter-section h2 {
+        font-size: 26px;
+    }
+
+    #envelope {
+        width: 220px;
+        height: 142px;
+    }
+
+    #love-letter {
+        width: 100%;
+        padding: 26px 22px;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    #love-letter h3 {
+        font-size: 24px;
+    }
+
+    .letter-date {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+   ======================================== */
+
+@media screen and (max-width: 360px) {
+
+    #gift-screen h1,
+    #bouquet-screen h1 {
+        font-size: 25px;
+    }
+
+    #letter-section {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    #love-letter {
+        padding: 22px 18px;
+    }
+
+    #envelope {
+        width: 200px;
+        height: 130px;
+    }
+}
+
+
+/* ========================================
+   TOUCHSCREEN INTERACTIONS
+   ======================================== */
+
+@media (hover: none) {
+
+    #envelope:hover {
+        transform: none;
+    }
+
+    #close-letter:hover {
+        background: transparent;
+    }
+}
+
