@@ -1,4 +1,4 @@
-
+import { startMusic } from "./music.js";
 import { startAnimation } from "./renderer.js";
 
 
@@ -32,6 +32,7 @@ function openGift() {
     giftOpened = true;
 
     giftBox.disabled = true;
+    startMusic();
 
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"

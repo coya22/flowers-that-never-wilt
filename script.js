@@ -1,3 +1,4 @@
+import { initializeMusic } from "./music.js";
 import { initializeLetter } from "./letter.js";
 import { startSnowfall } from "./snow.js";
 import {
@@ -151,4 +152,5 @@ generateRibbon(0, 150, 0);
 
 initializeGift();
 initializeLetter();
+initializeMusic();
 startSnowfall();
